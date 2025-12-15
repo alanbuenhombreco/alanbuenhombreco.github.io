@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alan Gerardo Buenhombre - Lead Product Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --black: #000000;
+        }
+        
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--gray-900);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Header */
+        header {
+            padding: 60px 0 80px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .header-content {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--black);
+        }
+        
+        .header-info h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--black);
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+        
+        .header-info .title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 4px;
+        }
+        
+        .header-info .location {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--gray-500);
+            margin-bottom: 24px;
+        }
+        
+        .header-stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-500);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        
+        .contact-btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+        
+        .contact-btn-primary:hover {
+            background: var(--gray-800);
+            transform: translateY(-1px);
+        }
+        
+        .contact-btn-secondary {
+            background: var(--white);
+            color: var(--black);
+            border: 1.5px solid var(--gray-300);
+        }
+        
+        .contact-btn-secondary:hover {
+            border-color: var(--black);
+            transform: translateY(-1px);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+        
+        .about-text {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--gray-700);
+            line-height: 1.7;
+            max-width: 900px;
+        }
+        
+        .about-text strong {
+            color: var(--black);
+            font-weight: 600;
+        }
+        
+        /* Skills Section */
+        .skills {
+            padding: 80px 0;
+            background: var(--gray-50);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--gray-200);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .skill-card {
+            background: var(--white);
+            padding: 32px;
+            transition: all 0.2s ease;
+        }
+        
+        .skill-card:hover {
+            background: var(--gray-50);
+        }
+        
+        .skill-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 12px;
+        }
+        
+        .skill-card p {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+        
+        /* Experience Section */
+        .experience {
+            padding: 80px 0;
+        }
+        
+        .experience-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        
+        .experience-period {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .experience-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+        
+        .experience-content .company {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+        
+        .experience-content .description {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        
+        .experience-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 6px 12px;
+            background: var(--gray-100);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-700);
+            border: 1px solid var(--gray-200);
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 80px 0;
+            background: var(--gray-50);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            border-color: var(--black);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        
+        .project-card .project-period {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .project-card .project-description {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--gray-700);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        /* Education & Certifications */
+        .education {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        
+        .education-card {
+            padding: 28px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .education-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 6px;
+        }
+        
+        .education-card .institution {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 4px;
+        }
+        
+        .education-card .year {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            background: var(--black);
+            color: var(--white);
+        }
+        
+        footer p {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--gray-400);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center;
+            }
+            
+            .header-info h1 {
+                font-size: 36px;
+            }
+            
+            .header-stats {
+                justify-content: center;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="https://media.licdn.com/dms/image/v2/D4E03AQG467D5WVHb9Q/profile-displayphoto-shrink_800_800/B4EZZvpiLnHkAg-/0/1745629881441?e=1766016000&v=beta&t=x0IFuAXfCie6OgaFrMfKGoHmUaPEz1klJJMhX6BLbOk" alt="Alan Gerardo Buenhombre" class="profile-image" onerror="this.style.display='none'">
+                
+                <div class="header-info">
+                    <h1>Alan Gerardo Buenhombre</h1>
+                    <p class="title">Lead Product Designer | Brand & UX Specialist</p>
+                    <p class="location">Bogotá, Colombia</p>
+                    
+                    <div class="header-stats">
+                        <div class="stat">
+                            <span class="stat-number">14</span>
+                            <span class="stat-label">Years</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">29</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">54</span>
+                            <span class="stat-label">Profile Views</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-links">
+                        <a href="mailto:contact@gerardo.design" class="contact-btn contact-btn-primary">Contact</a>
+                        <a href="https://linkedin.com/in/buenhombre" target="_blank" class="contact-btn contact-btn-secondary">LinkedIn</a>
+                        <a href="#" class="contact-btn contact-btn-secondary">Download CV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+            <p class="about-text">
+                <strong>Lead Product Designer</strong> with 14 years of experience combining strategic art direction with hands-on UI/UX execution. 
+                Specialized in <strong>Web3 platforms</strong>, <strong>healthcare applications</strong>, and <strong>SaaS products</strong>. 
+                Proven track record leading end-to-end product design—from brand identity and user research to prototyping and implementation. 
+                Bilingual (Spanish/English B2) with exceptional creativity, active listening skills, and cross-functional collaboration expertise.
+            </p>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <h2 class="section-title">Core Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Product Design</h3>
+                    <p>End-to-end product design from concept to launch. User research, wireframing, prototyping, and user testing. Design systems and component libraries.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Brand Identity</h3>
+                    <p>Complete brand strategy and visual identity development. Logo design, color systems, typography, and brand guidelines. 10+ years art direction experience.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>UI/UX Design</h3>
+                    <p>Interface design for web and mobile applications. Figma, Adobe XD expert. Responsive design and accessibility standards. User-centered design principles.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Content Creation</h3>
+                    <p>Marketing materials, social media content, and editorial design. Adobe Creative Suite mastery. Video editing and audio production.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>3D & Animation</h3>
+                    <p>3D modeling and rendering with Blender and Spline. Motion graphics and animation with After Effects. Interactive web experiences.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Web3 & Emerging Tech</h3>
+                    <p>Blockchain platform design, decentralized applications, and digital credential systems. Experience with Stellar and Web3 migrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-period">Sep 2023 — Present</div>
+                <div class="experience-content">
+                    <h3>Lead UI/UX Designer</h3>
+                    <p class="company">Chaincerts · Web3 Platform</p>
+                    <p class="description">
+                        Led complete branding and platform design for Web3 application managing digital credentials on Stellar blockchain. 
+                        Created cohesive brand identity including logos, color schemes, and typography. Designed intuitive UI/UX for 
+                        landing page and platform, focusing on user engagement and visual coherence.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Web3</span>
+                        <span class="tag">Blockchain</span>
+                        <span class="tag">Brand Identity</span>
+                        <span class="tag">UI/UX</span>
+                        <span class="tag">Stellar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-period">Jul 2022 — Present</div>
+                <div class="experience-content">
+                    <h3>UI/UX Designer — Marketing Department</h3>
+                    <p class="company">Kommit · Software Engineering Company</p>
+                    <p class="description">
+                        Content creation and brand style guides for social media and digital solutions. Developed comprehensive brand 
+                        guidelines encompassing logo usage, color palette, typography. Designed landing pages and marketing materials. 
+                        Provided market research support for digital solutions feasibility.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Brand Guidelines</span>
+                        <span class="tag">Social Media</span>
+                        <span class="tag">Marketing</span>
+                        <span class="tag">Design Systems</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-period">Jul 2022 — Present</div>
+                <div class="experience-content">
+                    <h3>UI/UX Designer</h3>
+                    <p class="company">Podcast Hosting Platform</p>
+                    <p class="description">
+                        Led brand identity redesign and platform relaunch. Developed user interface designs for dashboard integrations 
+                        including statistics, advertisements, and audiograms. Maintained design consistency across all platform interfaces 
+                        ensuring cohesive user experience.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Rebranding</span>
+                        <span class="tag">Dashboard Design</span>
+                        <span class="tag">Analytics</span>
+                        <span class="tag">SaaS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-period">Jul 2012 — Jul 2022</div>
+                <div class="experience-content">
+                    <h3>Art Director</h3>
+                    <p class="company">Ad Orange · Advertising Agency</p>
+                    <p class="description">
+                        Developed visual concepts and design elements creating unique brand identities for clients across diverse industries. 
+                        Directed artistic vision and creative strategy for marketing campaigns. Led creative teams in conceptualizing and 
+                        executing high-impact visual campaigns. Ensured all design work adhered to brand guidelines maintaining integrity 
+                        and consistency.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Art Direction</span>
+                        <span class="tag">Team Leadership</span>
+                        <span class="tag">Campaign Strategy</span>
+                        <span class="tag">Brand Development</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-period">Jan 2010 — Jan 2012</div>
+                <div class="experience-content">
+                    <h3>Creative Graphic Designer</h3>
+                    <p class="company">Estudio Creativo San Francisco</p>
+                    <p class="description">
+                        Generated innovative design concepts and translated them into compelling visual assets across print, digital, 
+                        and multimedia. Worked closely with clients gathering design requirements and understanding brand vision. 
+                        Reviewed design deliverables ensuring accuracy and alignment with client expectations.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Graphic Design</span>
+                        <span class="tag">Print Design</span>
+                        <span class="tag">Client Relations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Noah</h3>
+                    <p class="project-period">Apr 2024 · 1 Month</p>
+                    <p class="project-description">
+                        Led brand design for Noah, an MP3 to text transcription tool. Developed complete brand identity including 
+                        logo creation, color schemes, typography, and visual style. Laid foundation for future UI/UX development.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Brand Identity</span>
+                        <span class="tag">SaaS</span>
+                        <span class="tag">Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Worklogs</h3>
+                    <p class="project-period">Jun 2023 · 1 Month</p>
+                    <p class="project-description">
+                        Developed UI/UX designs for productivity platform tracking work hours. Created intuitive interfaces ensuring 
+                        seamless user experience and efficient workflow management. Incorporated user feedback continuously.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Productivity</span>
+                        <span class="tag">Dashboard</span>
+                        <span class="tag">Time Tracking</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>OKdose</h3>
+                    <p class="project-period">Feb 2023 — Mar 2023</p>
+                    <p class="project-description">
+                        Led design of healthcare application for treating tropical diseases. Developed comprehensive brand identity 
+                        for Web 2 to Web 3 migration. Created intuitive UI designs focusing on usability and accessibility.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Healthcare</span>
+                        <span class="tag">Web3</span>
+                        <span class="tag">Accessibility</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Bioinformatics Research Center</h3>
+                    <p class="project-period">Jul 2022 — Aug 2022</p>
+                    <p class="project-description">
+                        Led platform design for storing and managing plant genomics data. Created cohesive brand identity and 
+                        user dashboard interface focusing on intuitive navigation and visual coherence.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Research</span>
+                        <span class="tag">Data Platform</span>
+                        <span class="tag">Dashboard</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>White Aqua</h3>
+                    <p class="project-period">Apr 2024 · 1 Month</p>
+                    <p class="project-description">
+                        Brand identity and visual design for water-focused lifestyle brand. Developed complete visual system 
+                        including packaging design, digital assets, and marketing materials.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Packaging</span>
+                        <span class="tag">Marketing</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Catalog Design Package</h3>
+                    <p class="project-period">Nov 2022 — Mar 2023</p>
+                    <p class="project-description">
+                        Freelance project developing comprehensive product catalog system. Created modular design templates 
+                        adaptable for multiple product categories and seasonal updates.
+                    </p>
+                    <div class="experience-tags">
+                        <span class="tag">Editorial</span>
+                        <span class="tag">Catalog</span>
+                        <span class="tag">Print Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="education">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>Bachelor in Graphic Design</h3>
+                    <p class="institution">Design Institute</p>
+                    <p class="year">Colombia</p>
+                </div>
+
+                <div class="education-card">
+                    <h3>EF SET English Certificate</h3>
+                    <p class="institution">EF Standard English Test</p>
+                    <p class="year">B2 Upper-Intermediate</p>
+                </div>
+
+                <div class="education-card">
+                    <h3>Lean Mean Figma for Builders</h3>
+                    <p class="institution">EasyFront.la</p>
+                    <p class="year">Badge Certified</p>
+                </div>
+
+                <div class="education-card">
+                    <h3>High-Fidelity Design & Prototypes</h3>
+                    <p class="institution">Google · Coursera</p>
+                    <p class="year">Figma Specialization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Alan Gerardo Buenhombre · Lead Product Designer</p>
+            <p style="margin-top: 8px; font-size: 12px;">Spanish (Native) · English (B2 Professional)</p>
+        </div>
+    </footer>
+</body>
+</html>
